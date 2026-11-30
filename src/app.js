@@ -7,10 +7,13 @@ import { config } from './config.js';
 import { errorHandler, notFound } from './middleware/error.js';
 import adminRoutes from './routes/admin.js';
 import authRoutes from './routes/auth.js';
+import adminExtraRoutes from './routes/adminExtras.js';
+import couponRoutes from './routes/coupons.js';
 import courseRoutes from './routes/courses.js';
 import meRoutes from './routes/me.js';
 import paymentRoutes, { paystackWebhook } from './routes/payments.js';
 import progressRoutes from './routes/progress.js';
+import quizRoutes from './routes/quizzes.js';
 
 const app = express();
 app.set('trust proxy', 1); // correct client IPs behind Render, Railway, Nginx, etc.
@@ -26,10 +29,13 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { message: 'Too many attempts. Try again in a few minutes.' } }), authRoutes);
 app.use('/api/courses', courseRoutes);
+app.use('/api/quizzes', quizRoutes);
+app.use('/api/coupons', couponRoutes);
 app.use('/api/me', meRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin', adminExtraRoutes); // quizzes, coupons, reviews
 
 app.use(notFound);
 app.use(errorHandler);

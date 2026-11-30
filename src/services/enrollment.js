@@ -1,3 +1,4 @@
+import Coupon from '../models/Coupon.js';
 import Enrollment from '../models/Enrollment.js';
 import Payment from '../models/Payment.js';
 
@@ -21,6 +22,8 @@ export async function fulfillPayment(payment, data) {
       { $setOnInsert: { payment: payment._id } },
       { upsert: true },
     );
+    // Counted here (not at checkout) so abandoned payments never use up a coupon.
+    if (paid.coupon) await Coupon.updateOne({ code: paid.coupon }, { $inc: { usedCount: 1 } });
   }
   return Boolean(paid);
 }

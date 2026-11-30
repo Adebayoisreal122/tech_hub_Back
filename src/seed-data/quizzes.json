@@ -1,0 +1,162 @@
+[
+  {
+    "moduleId": "m1",
+    "title": "Foundations quiz",
+    "passMark": 70,
+    "questions": [
+      {
+        "text": "What does a browser send to a web server to ask for a page?",
+        "options": [
+          "A DNS record",
+          "An HTTP request",
+          "A cookie only",
+          "A CSS file"
+        ],
+        "correctIndex": 1,
+        "explanation": "Browsers ask for pages with HTTP requests, and the server answers with a response."
+      },
+      {
+        "text": "Which HTML tag marks the main heading of a page?",
+        "options": [
+          "<h1>",
+          "<head>",
+          "<title>",
+          "<header>"
+        ],
+        "correctIndex": 0,
+        "explanation": "<h1> is the main visible heading. <head> and <title> hold page information, and <header> is a layout section."
+      },
+      {
+        "text": "Which CSS declaration turns an element into a flex container?",
+        "options": [
+          "position: flex",
+          "flex-direction: row",
+          "align-items: center",
+          "display: flex"
+        ],
+        "correctIndex": 3,
+        "explanation": "display: flex switches flexbox on. The other properties only work once it is applied."
+      }
+    ]
+  },
+  {
+    "moduleId": "m2",
+    "title": "JavaScript and TypeScript quiz",
+    "passMark": 70,
+    "questions": [
+      {
+        "text": "Which keyword declares a variable that cannot be reassigned?",
+        "options": [
+          "var",
+          "let",
+          "const",
+          "static"
+        ],
+        "correctIndex": 2,
+        "explanation": "const prevents reassignment of the variable, while var and let both allow it."
+      },
+      {
+        "text": "What does await do inside an async function?",
+        "options": [
+          "Stops the whole program",
+          "Pauses that function until a promise settles",
+          "Turns the function into a loop",
+          "Makes the code run faster"
+        ],
+        "correctIndex": 1,
+        "explanation": "await waits for a promise inside that function only, while the rest of the program keeps running."
+      },
+      {
+        "text": "What is TypeScript's main benefit over plain JavaScript?",
+        "options": [
+          "It catches type mistakes before the code runs",
+          "It runs faster in the browser",
+          "It removes the need for testing",
+          "It replaces HTML"
+        ],
+        "correctIndex": 0,
+        "explanation": "Type checking finds many mistakes while you write code, instead of when users hit them."
+      }
+    ]
+  },
+  {
+    "moduleId": "m3",
+    "title": "React and Next.js quiz",
+    "passMark": 70,
+    "questions": [
+      {
+        "text": "Which React hook stores a value that changes over time?",
+        "options": [
+          "useStyle",
+          "useRender",
+          "useLoop",
+          "useState"
+        ],
+        "correctIndex": 3,
+        "explanation": "useState keeps a value in a component and re-renders it when the value changes."
+      },
+      {
+        "text": "In the Next.js App Router, which file defines the UI for a route?",
+        "options": [
+          "index.html",
+          "route.css",
+          "page.tsx",
+          "main.tsx"
+        ],
+        "correctIndex": 2,
+        "explanation": "A page.tsx file inside a folder makes that folder a route."
+      },
+      {
+        "text": "What does the Tailwind class p-4 do?",
+        "options": [
+          "Sets a pixel width",
+          "Adds padding",
+          "Makes text bold",
+          "Hides the element"
+        ],
+        "correctIndex": 1,
+        "explanation": "p-4 applies padding on all sides, using Tailwind spacing scale."
+      }
+    ]
+  },
+  {
+    "moduleId": "m4",
+    "title": "Backend and deployment quiz",
+    "passMark": 70,
+    "questions": [
+      {
+        "text": "Which HTTP method is normally used to create a new resource?",
+        "options": [
+          "POST",
+          "GET",
+          "DELETE",
+          "HEAD"
+        ],
+        "correctIndex": 0,
+        "explanation": "POST sends data to create something new. GET only reads data."
+      },
+      {
+        "text": "Why hash passwords before saving them?",
+        "options": [
+          "So they take less space",
+          "So users can read them later",
+          "So logging in is faster",
+          "So a database leak does not reveal real passwords"
+        ],
+        "correctIndex": 3,
+        "explanation": "A hash cannot be reversed easily, so stolen data does not expose the actual passwords."
+      },
+      {
+        "text": "Where should a payment secret key live?",
+        "options": [
+          "In the React frontend code",
+          "In a public GitHub repository",
+          "In environment variables on the server",
+          "In the page HTML"
+        ],
+        "correctIndex": 2,
+        "explanation": "Anything in frontend code or a public repo can be read by anyone. Keep secrets on the server."
+      }
+    ]
+  }
+]

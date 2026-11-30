@@ -1,8 +1,10 @@
 // `npm run seed` adds the starter courses that are missing (existing ones are left untouched).
 // `npm run seed -- --reset` overwrites them with the starter content.
+import { readFileSync } from 'fs';
 import mongoose from 'mongoose';
 import { config } from './config.js';
 import Course from './models/Course.js';
+import Quiz from './models/Quiz.js';
 
 const L = (id, title, duration, free = false) => ({ id, title, duration, free });
 
@@ -43,5 +45,11 @@ const reset = process.argv.includes('--reset');
 for (const course of [main, ...bonus]) {
   await Course.updateOne({ slug: course.slug }, reset ? { $set: course } : { $setOnInsert: course }, { upsert: true });
 }
-console.log(`Seeded ${1 + bonus.length} courses${reset ? ' (reset)' : ''}.`);
+const mainCourse = await Course.findOne({ slug: main.slug });
+const quizzes = JSON.parse(readFileSync(new URL('./seed-data/quizzes.json', import.meta.url), 'utf8'));
+for (const quiz of quizzes) {
+  const filter = { course: mainCourse._id, moduleId: quiz.moduleId };
+  await Quiz.updateOne(filter, reset ? { $set: quiz } : { $setOnInsert: quiz }, { upsert: true });
+}
+console.log(`Seeded ${1 + bonus.length} courses and ${quizzes.length} quizzes${reset ? ' (reset)' : ''}.`);
 await mongoose.disconnect();

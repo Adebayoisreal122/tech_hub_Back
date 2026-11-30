@@ -6,6 +6,9 @@ const paymentSchema = new mongoose.Schema(
     course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true },
     reference: { type: String, required: true, unique: true },
     amount: { type: Number, required: true }, // naira
+    originalAmount: Number, // price before any coupon
+    discount: { type: Number, default: 0 },
+    coupon: String,
     currency: { type: String, default: 'NGN' },
     status: { type: String, enum: ['pending', 'success', 'failed', 'refunded'], default: 'pending' },
     channel: String,

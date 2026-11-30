@@ -5,6 +5,7 @@ import { config } from '../config.js';
 import Enrollment from '../models/Enrollment.js';
 import Payment from '../models/Payment.js';
 import { requireAuth } from '../middleware/auth.js';
+import { priceWithCoupon } from '../services/coupons.js';
 import { fulfillPayment, paymentMatches } from '../services/enrollment.js';
 import { findCourse } from '../services/courseView.js';
 import { initializeTransaction, isValidSignature, verifyTransaction } from '../services/paystack.js';
@@ -12,25 +13,36 @@ import { asyncHandler, HttpError } from '../utils.js';
 
 const router = Router();
 
-// POST /payments/initialize  { courseId } -> { authorization_url, reference }
+// POST /payments/initialize  { courseId, couponCode? } -> { authorization_url, reference }
 router.post('/initialize', requireAuth, asyncHandler(async (req, res) => {
   if (!req.user.emailVerified) throw new HttpError(403, 'Please confirm your email address before enrolling.');
-  const { courseId } = z.object({ courseId: z.string().min(1, 'courseId is required.') }).parse(req.body);
+  const { courseId, couponCode } = z.object({ courseId: z.string().min(1, 'courseId is required.'), couponCode: z.string().optional() }).parse(req.body);
   const course = await findCourse(courseId);
   if (!course || !course.published) throw new HttpError(404, 'Course not found.');
   if (course.type !== 'main' || course.price <= 0) throw new HttpError(400, 'Bonus courses are included free with the main course.');
   if (await Enrollment.exists({ user: req.user.id, course: course.id })) throw new HttpError(409, 'You are already enrolled in this course.');
 
+  const pricing = await priceWithCoupon(course, couponCode, req.user.id);
   const reference = `ITH-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
-  const payment = await Payment.create({ user: req.user.id, course: course.id, reference, amount: course.price });
+  const payment = await Payment.create({
+    user: req.user.id, course: course.id, reference,
+    amount: pricing.amount, originalAmount: pricing.originalAmount, discount: pricing.discount, coupon: pricing.code,
+  });
+
+  // A 100% coupon: nothing to pay, so enrol straight away and send the student through the normal confirmation page.
+  if (pricing.amount <= 0) {
+    await fulfillPayment(payment, { channel: 'coupon' });
+    return res.json({ authorization_url: `${config.frontendUrl}/payment/verify?reference=${reference}`, reference });
+  }
+
   try {
     const data = await initializeTransaction({
       email: req.user.email,
-      amount: Math.round(course.price * 100), // kobo
+      amount: Math.round(pricing.amount * 100), // kobo
       currency: 'NGN',
       reference,
       callback_url: `${config.frontendUrl}/payment/verify`,
-      metadata: { userId: req.user.id, courseId: course.id, courseTitle: course.title },
+      metadata: { userId: req.user.id, courseId: course.id, courseTitle: course.title, coupon: pricing.code },
     });
     res.json({ authorization_url: data.authorization_url, reference });
   } catch (err) {

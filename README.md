@@ -6,7 +6,7 @@ Node.js + Express + MongoDB (Mongoose). Matches the Next.js frontend in `isreali
 ```bash
 npm install
 cp .env.example .env      # fill in MONGODB_URI, JWT_SECRET, PAYSTACK_SECRET_KEY, ADMIN_PASSWORD
-npm run seed              # adds the main course + 4 bonus courses (safe to re-run)
+npm run seed              # adds the main course, 4 bonus courses and a sample quiz for each module (safe to re-run)
 npm run create-admin      # creates adebayooluwaferanmi112@gmail.com as admin
 npm run dev               # http://localhost:5000/api
 ```
@@ -21,6 +21,11 @@ In the frontend `.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:5000/api` an
 - Tokens are stored as SHA-256 hashes and expire automatically (MongoDB TTL index).
 - **Sending:** set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `EMAIL_FROM` in `.env` (any SMTP provider works, for example Brevo). With `SMTP_HOST` empty in development, the email is printed in the terminal so you can copy the link. In production the server refuses to start without SMTP settings. Use a sender address on a domain you have verified with your provider, or the mail may land in spam.
 - **Existing accounts:** if you already have student accounts from before this update, mark them verified once: `db.users.updateMany({ emailVerified: { $exists: false } }, { $set: { emailVerified: true } })`.
+
+## Quizzes, coupons and reviews
+- **Quizzes:** one per course module, with a pass mark (default 70%). Grading happens on the server. The answer key is only revealed after a student passes, so a failed attempt cannot be used to read the answers. Students can retake quizzes as often as they like. `/me/records` returns which quizzes are required and passed, and the frontend only unlocks the certificate when every lesson is done and every quiz is passed.
+- **Coupons:** percentage or fixed amount, with an optional usage limit, expiry date and course. One use per student. The price is always recalculated on the server, so the amount sent to Paystack cannot be tampered with. A 100% coupon enrols the student directly without opening Paystack. Usage is counted when payment succeeds, so abandoned checkouts do not use up a coupon (a coupon with a tight limit can be slightly oversubscribed if several students pay at the same moment).
+- **Reviews:** only enrolled students can post, one per student per course (posting again edits it). Names appear as "Tolu A." The course rating and review count update automatically. Admins can reply publicly or remove a review.
 
 ## Paystack
 1. Put your **test** secret key in `.env` (`sk_test_...`). Switch to the live key only when you go live.
@@ -46,6 +51,14 @@ In the frontend `.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:5000/api` an
 | GET | `/admin/stats`, `/admin/students`, `/admin/payments` | admin | Same fields as the frontend sample data |
 | POST | `/admin/payments/:id/refund` | admin | Refunds via Paystack and removes the enrolment |
 | GET/POST | `/admin/courses` | admin | List / create |
+| GET | `/quizzes?course=slug` | student | Module quizzes with the student's best score (enrolled students only) |
+| GET | `/quizzes/:id` | student | Questions without answers |
+| POST | `/quizzes/:id/attempts` | student | `{ answers: [optionIndex, ...] }`, graded on the server |
+| POST | `/coupons/validate` | student | `{ code, courseId }` returns the discounted price |
+| GET/POST/DELETE | `/courses/:slug/reviews` | public / enrolled | Read reviews; post or edit your review (one per student); delete your review |
+| GET/POST/PUT/DELETE | `/admin/quizzes` | admin | Create and manage quizzes (one per module) |
+| GET/POST/PUT/DELETE | `/admin/coupons` | admin | Percentage or fixed coupons with optional limit, expiry and course |
+| GET, POST `/:id/reply`, DELETE | `/admin/reviews` | admin | Moderate and reply to reviews |
 | PUT/DELETE | `/admin/courses/:id` | admin | Edit (including `modules`, lesson `videoUrl`, `bonusUrl`, `published`) / delete (blocked once students are enrolled) |
 
 Errors always look like `{ "message": "..." }`, which is what the frontend displays.
@@ -55,4 +68,4 @@ Errors always look like `{ "message": "..." }`, which is what the frontend displ
 - Seeded `rating`, `reviews` and `students` are 0. Real ratings come with the Phase 2 reviews feature.
 - Bonus courses are unlocked for anyone enrolled in a main course.
 - Before going live: set `NODE_ENV=production`, use a long `JWT_SECRET`, serve over HTTPS, and set `FRONTEND_URL` to your real domain.
-- Not built yet (next phases): coupons, installments, quizzes, reviews.
+- Certificates are still rendered in the student portal. Server-issued certificates with a public verification page are a good next step, along with installments.
