@@ -1,0 +1,927 @@
+{
+  "title": "Web Development: Beginner to Professional",
+  "tagline": "Learn HTML, CSS, JavaScript, Git and React step by step, then build and launch your own website.",
+  "description": "A practical 3 to 4 month programme that takes you from how the web works to building, deploying and presenting your own website. Every class has notes, a video lesson to follow and an exercise, and every level ends with a test. You finish with a portfolio project, a live website and a certificate.",
+  "duration": "3–4 months",
+  "learn": [
+    "Understand how websites and the internet work",
+    "Build structured pages and forms with HTML",
+    "Design responsive, attractive layouts with CSS, Flexbox and Grid",
+    "Add interactivity with JavaScript and the DOM",
+    "Manage your code with Git and GitHub, and put your websites live",
+    "Build React applications and a complete final project"
+  ],
+  "requirements": [
+    "A laptop or desktop computer",
+    "Internet access",
+    "No coding experience needed",
+    "About 6 hours a week for classes and practice"
+  ],
+  "modules": [
+    {
+      "id": "level-1",
+      "title": "Level 1 · Web Development Foundation",
+      "lessons": [
+        {
+          "id": "c01",
+          "title": "Introduction to Website Development: How the Web Works and Your Journey as a Web Developer",
+          "section": "Week 1 · Understanding the web",
+          "duration": "2 hrs",
+          "free": true,
+          "objectives": [
+            "Explain what a website is and how it reaches your screen",
+            "Tell frontend, backend and full-stack development apart",
+            "See the websites you will build in this course"
+          ],
+          "notes": "## What is a website?\nA website is a group of files (pages, images, styles and scripts) stored on a computer called a **server** and opened through a **browser**. **Web development** is the work of designing, building and maintaining those pages.\n\n## What happens when you visit a website?\n1. You type an address such as `example.com` into the browser.\n2. The browser asks a DNS service to turn that name into the address of the server.\n3. The browser sends a request to that server.\n4. The server sends back files: HTML, CSS, JavaScript and images.\n5. The browser reads the files and draws the page on your screen.\n\n## Frontend, backend and full-stack\n- **Frontend** is what visitors see and use. It is built with HTML, CSS and JavaScript.\n- **Backend** is the server side that stores data, handles logins and processes payments.\n- **Full-stack** developers work on both.\n\n## What you will build\nA personal profile page, a responsive business website, an interactive app, a React application and a final project that goes live on the internet.\n\n> Tip: Today is about understanding, not memorising. Write down any question you have and bring it to class.",
+          "watch": [
+            {
+              "label": "Introduction to Web Development for Beginners",
+              "query": "Introduction to Web Development for Beginners"
+            },
+            {
+              "label": "How the Internet Works for Beginners",
+              "query": "How the Internet Works for Beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Website detective",
+            "instructions": "Study how three websites you already use are put together.",
+            "tasks": [
+              "Write down the names of three websites you visited",
+              "For each one, find the header, navigation bar, hero section, footer and one form or button",
+              "Write one sentence about what each website is used for",
+              "In your own words, describe what happens between typing an address and seeing a page"
+            ]
+          }
+        },
+        {
+          "id": "c02",
+          "title": "Domains, Hosting and Your Development Tools",
+          "section": "Week 1 · Understanding the web",
+          "duration": "2 hrs",
+          "free": true,
+          "objectives": [
+            "Explain domain names, hosting and DNS",
+            "Tell static websites from dynamic ones",
+            "Install and test your development tools"
+          ],
+          "notes": "## Domain names and hosting\n- A **domain name** is the readable address of a website, such as `yourname.com`. You rent it yearly from a registrar.\n- **Web hosting** is space on a server where your website's files live.\n- **DNS** connects the two. It tells browsers which server a domain points to.\n\n## Static and dynamic websites\n- A **static** website shows the same files to everyone (HTML, CSS, JavaScript). This is what you will build first.\n- A **dynamic** website builds pages from data, for example a shop that shows your orders after you log in.\n\n## Careers\nFrontend developer, backend developer, full-stack developer, UI developer, freelance web designer, and business owner who builds their own products.\n\n## Your tools\n- **Visual Studio Code** to write code\n- **Google Chrome** to test websites\n- **Live Server** extension to preview pages that refresh when you save\n- **Git** and **Node.js** (install now or when we reach them)\n- **Figma** and **Canva** for design ideas\n\n## Your first file\n```html\n<!DOCTYPE html>\n<html>\n  <body>\n    <h1>Hello, I am learning web development</h1>\n  </body>\n</html>\n```\nSave this as `index.html` inside a folder called `my-website`, then right-click it in VS Code and choose **Open with Live Server**.",
+          "watch": [
+            {
+              "label": "How to install Visual Studio Code and Live Server",
+              "query": "install Visual Studio Code and Live Server extension"
+            },
+            {
+              "label": "What is a domain name and web hosting",
+              "query": "what is a domain name and web hosting for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Set up your workspace",
+            "instructions": "Get your computer ready for the rest of the course.",
+            "tasks": [
+              "Install Visual Studio Code and Google Chrome",
+              "Add the Live Server extension in VS Code",
+              "Create a folder called my-website with an index.html file inside",
+              "Open it with Live Server, change the heading text and watch the page update",
+              "Write down a domain name you would choose for your own website"
+            ]
+          }
+        },
+        {
+          "id": "c03",
+          "title": "HTML Document Structure, Tags and Elements",
+          "section": "Week 2 · HTML basics",
+          "duration": "2 hrs",
+          "objectives": [
+            "Write the basic structure of an HTML page",
+            "Use tags, elements and attributes correctly",
+            "Add comments to your code"
+          ],
+          "notes": "## What is HTML?\nHTML (HyperText Markup Language) describes the structure of a web page: headings, paragraphs, links, images and more. It does not control colours or layout. That is the job of CSS.\n\n## Tags and elements\nAn **element** is an opening tag, the content and a closing tag.\n```html\n<p>This is a paragraph.</p>\n```\nSome elements have no content and need no closing tag, such as `<br>` and `<img>`. Elements can sit inside other elements. This is called **nesting**.\n\n## Attributes\nAttributes give extra information to an element and sit inside the opening tag: `<a href=\"https://example.com\">Visit</a>`.\n\n## The structure of every page\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>My first page</title>\n  </head>\n  <body>\n    <!-- Everything visitors see goes here -->\n    <h1>Hello, world</h1>\n  </body>\n</html>\n```\n- `<head>` holds information about the page, such as the title shown in the browser tab.\n- `<body>` holds everything visitors see.\n- `<!-- ... -->` is a comment. Browsers ignore it.\n\n> Tip: In VS Code, type `!` and press Tab to generate this skeleton.",
+          "watch": [
+            {
+              "label": "freeCodeCamp: HTML Full Course",
+              "query": "freeCodeCamp HTML full course"
+            },
+            {
+              "label": "HTML Tutorial for Beginners",
+              "query": "HTML tutorial for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Your first page",
+            "instructions": "Start your personal profile page.",
+            "tasks": [
+              "Create profile.html and type the full HTML skeleton by hand",
+              "Give the page a title and an h1 with your name",
+              "Add a paragraph about yourself",
+              "Add a comment that explains what the head section is for"
+            ]
+          }
+        },
+        {
+          "id": "c04",
+          "title": "Text, Links, Images and Lists",
+          "section": "Week 2 · HTML basics",
+          "duration": "2 hrs",
+          "objectives": [
+            "Structure text with headings and paragraphs",
+            "Add links and images with correct attributes",
+            "Create bulleted and numbered lists"
+          ],
+          "notes": "## Headings and paragraphs\nUse `<h1>` to `<h6>` for headings, with one `<h1>` per page for the main title. Use `<p>` for paragraphs and `<br>` for a line break.\n\n## Links\n```html\n<a href=\"about.html\">About me</a>\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Open in a new tab</a>\n```\nUse a relative path (`about.html`) for your own pages and the full address for other websites.\n\n## Images\n```html\n<img src=\"images/me.jpg\" alt=\"Portrait of Ada smiling\" width=\"300\" />\n```\nAlways write `alt` text. It helps screen-reader users and shows if the image fails to load.\n\n## Lists\n```html\n<ul>\n  <li>Web design</li>\n  <li>Branding</li>\n</ul>\n\n<ol>\n  <li>Plan</li>\n  <li>Build</li>\n</ol>\n```\n`ul` is a bulleted list and `ol` is a numbered list.",
+          "watch": [
+            {
+              "label": "freeCodeCamp: HTML Full Course",
+              "query": "freeCodeCamp HTML full course"
+            },
+            {
+              "label": "HTML links, images and lists",
+              "query": "HTML links images and lists tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Business information page",
+            "instructions": "Build a simple information page for a real or imaginary business.",
+            "tasks": [
+              "Create the page with a clear heading structure (one h1, then h2 sections)",
+              "Add a paragraph, an image with alt text and a list of services",
+              "Add a numbered list of steps for ordering",
+              "Link to a second page, and to one external website that opens in a new tab"
+            ]
+          }
+        },
+        {
+          "id": "c05",
+          "title": "Tables and Forms",
+          "section": "Week 3 · Forms and semantic HTML",
+          "duration": "2 hrs",
+          "objectives": [
+            "Present data in a table",
+            "Build a form with different input types",
+            "Use basic built-in form validation"
+          ],
+          "notes": "## Tables\n```html\n<table>\n  <tr><th>Day</th><th>Class</th></tr>\n  <tr><td>Monday</td><td>HTML</td></tr>\n</table>\n```\nUse tables for data such as timetables and prices, never for page layout.\n\n## Forms\n```html\n<form>\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required />\n\n  <label for=\"course\">Course</label>\n  <select id=\"course\" name=\"course\">\n    <option>Web development</option>\n    <option>Design</option>\n  </select>\n\n  <input type=\"radio\" id=\"full\" name=\"mode\" value=\"full\" />\n  <label for=\"full\">Full time</label>\n\n  <input type=\"checkbox\" id=\"news\" name=\"news\" />\n  <label for=\"news\">Send me updates</label>\n\n  <textarea name=\"message\" rows=\"4\"></textarea>\n  <button type=\"submit\">Send</button>\n</form>\n```\n- Match each `label`'s `for` to its input's `id`.\n- `required` and `type=\"email\"` give you basic validation for free.\n- Radio buttons in the same group share one `name`.",
+          "watch": [
+            {
+              "label": "HTML forms tutorial for beginners",
+              "query": "HTML forms tutorial for beginners"
+            },
+            {
+              "label": "HTML tables tutorial",
+              "query": "HTML tables tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Contact form and timetable",
+            "instructions": "Practise forms and tables in one page.",
+            "tasks": [
+              "Build a contact form with name, email, a dropdown, radio buttons, a checkbox and a message box",
+              "Connect every label to its input",
+              "Make the email field required",
+              "Build a weekly class timetable using a table with header cells"
+            ]
+          }
+        },
+        {
+          "id": "c06",
+          "title": "Semantic HTML and Project 1: Personal Profile Website",
+          "section": "Week 3 · Forms and semantic HTML",
+          "duration": "3 hrs",
+          "objectives": [
+            "Use semantic elements to describe page structure",
+            "Combine everything from Weeks 2 and 3 in one site",
+            "Complete Project 1 with HTML only"
+          ],
+          "notes": "## Semantic HTML\nSemantic elements describe their purpose, which helps search engines, screen readers and other developers.\n- `<header>` the top of a page or section (logo, title)\n- `<nav>` the main navigation links\n- `<main>` the main content, used once per page\n- `<section>` a themed group of content\n- `<article>` content that stands alone, such as a blog post\n- `<footer>` the bottom of a page or section\n\n```html\n<body>\n  <header><h1>Ada Okafor</h1></header>\n  <nav><a href=\"#about\">About</a> <a href=\"#contact\">Contact</a></nav>\n  <main>\n    <section id=\"about\"><h2>About me</h2><p>...</p></section>\n  </main>\n  <footer><p>Ada Okafor</p></footer>\n</body>\n```\n\n## Project 1: personal profile website\nCombine everything from Weeks 2 and 3 into a complete website using HTML only. The exercise has the checklist. Do not worry about colours yet. Styling comes next week.",
+          "watch": [
+            {
+              "label": "Semantic HTML tutorial",
+              "query": "semantic HTML tutorial for beginners"
+            },
+            {
+              "label": "freeCodeCamp: HTML Full Course",
+              "query": "freeCodeCamp HTML full course"
+            }
+          ],
+          "exercise": {
+            "title": "Project 1: personal profile website (HTML only)",
+            "instructions": "Build a complete personal profile website with semantic HTML. Share a link or short note about it for your instructor.",
+            "tasks": [
+              "Use header, nav, main, section and footer",
+              "Include Home, About, Skills (as a list) and Contact (as a form) sections",
+              "Add an image with alt text",
+              "Make the navigation links jump to the right sections",
+              "Check the page has one h1 and a sensible heading order"
+            ]
+          }
+        },
+        {
+          "id": "c07",
+          "title": "CSS Basics: Selectors, Colours and Typography",
+          "section": "Week 4 · CSS fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Add CSS to a page in the three ways",
+            "Target elements with selectors",
+            "Style colours, backgrounds and fonts"
+          ],
+          "notes": "## What is CSS?\nCSS (Cascading Style Sheets) controls how HTML looks: colours, fonts, spacing and layout.\n\n## Three ways to add CSS\n- **Inline**: `<p style=\"color: red;\">` (avoid)\n- **Internal**: inside a `<style>` tag in the head\n- **External**: a separate `style.css` file (best practice)\n```html\n<link rel=\"stylesheet\" href=\"style.css\" />\n```\n\n## A CSS rule\n```css\nh1 {\n  color: #0c2145;\n  font-size: 2rem;\n}\n```\nA rule has a **selector** (`h1`), then properties and values inside `{ }`.\n\n## Selectors\n```css\np { }          /* every paragraph */\n.card { }      /* elements with class=\"card\" */\n#hero { }      /* the element with id=\"hero\" */\nh1, h2 { }     /* both */\nnav a { }      /* links inside nav */\n```\nUse classes for most styling. An id should be used once per page.\n\n## Colours, backgrounds and fonts\n```css\nbody {\n  background-color: #fff8ec;\n  color: #081730;\n  font-family: Arial, sans-serif;\n  line-height: 1.6;\n}\n```\nColours can be names (`orange`), hex codes (`#f97316`) or `rgb(249, 115, 22)`. Google Fonts offers free fonts you can link in.",
+          "watch": [
+            {
+              "label": "freeCodeCamp: CSS Full Course",
+              "query": "freeCodeCamp CSS full course"
+            },
+            {
+              "label": "Kevin Powell: CSS for beginners",
+              "query": "Kevin Powell CSS for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Style your profile",
+            "instructions": "Bring your Project 1 page to life with CSS.",
+            "tasks": [
+              "Move all styles into an external style.css file and link it",
+              "Choose a colour scheme and apply it to the body, headings and links",
+              "Set a font family, font size and line height",
+              "Use at least one class selector and one id selector"
+            ]
+          }
+        },
+        {
+          "id": "c08",
+          "title": "Width, Height, Borders, Margin and Padding",
+          "section": "Week 4 · CSS fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Size elements with width, height and units",
+            "Add borders and rounded corners",
+            "Use margin and padding to control spacing"
+          ],
+          "notes": "## Width and height\n```css\n.card { width: 300px; max-width: 100%; }\n```\nPrefer `max-width` over a fixed `width` so elements shrink on small screens. Units: `px` (pixels), `%` (percent of the parent) and `rem` (relative to the base font size).\n\n## Borders\n```css\n.card { border: 2px solid #f97316; border-radius: 12px; }\n```\n\n## Margin and padding\n- **Padding** is space **inside** an element, between the content and the border.\n- **Margin** is space **outside**, between this element and its neighbours.\n```css\n.card { padding: 16px; margin: 0 auto 24px; }\n```\n`margin: 0 auto` centres a block element that has a width. With four values the order is top, right, bottom, left.\n\n> Tip: Open Chrome DevTools (right-click, then Inspect) and hover over an element to see its margin and padding highlighted.",
+          "watch": [
+            {
+              "label": "CSS margin and padding tutorial",
+              "query": "CSS box model margin padding tutorial"
+            },
+            {
+              "label": "freeCodeCamp: CSS Full Course",
+              "query": "freeCodeCamp CSS full course"
+            }
+          ],
+          "exercise": {
+            "title": "Profile card",
+            "instructions": "Build a neat profile card using spacing and borders.",
+            "tasks": [
+              "Build a card with an image, a name and a short bio",
+              "Give it padding, a border, rounded corners and a max-width",
+              "Centre it on the page with margin auto",
+              "Add spacing between the elements inside the card"
+            ]
+          }
+        },
+        {
+          "id": "c09",
+          "title": "The Box Model, Display and Flexbox",
+          "section": "Week 5 · Layout and positioning",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain the box model",
+            "Use display values correctly",
+            "Lay out items in rows and columns with Flexbox"
+          ],
+          "notes": "## The box model\nEvery element is a box made of four layers: **content**, **padding**, **border** and **margin**. Start every stylesheet with:\n```css\n* { box-sizing: border-box; }\n```\nso an element's width includes its padding and border. This makes sizing much easier.\n\n## Display\n- `block` takes the full width and starts on a new line (`div`, `p`, `h1`).\n- `inline` flows inside text and ignores width and height (`span`, `a`).\n- `inline-block` flows inline but accepts width and height.\n- `none` hides the element.\n\n## Flexbox\nFlexbox lays children out in a row or a column.\n```css\nnav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n```\n- `justify-content` spaces items along the main axis.\n- `align-items` aligns them on the other axis.\n- `flex-direction: column` stacks items vertically.\n- `flex-wrap: wrap` lets items move to the next line.",
+          "watch": [
+            {
+              "label": "CSS Flexbox Tutorial",
+              "query": "CSS Flexbox tutorial"
+            },
+            {
+              "label": "CSS box model explained",
+              "query": "CSS box model explained"
+            }
+          ],
+          "exercise": {
+            "title": "Navbar and service cards",
+            "instructions": "Use Flexbox to build two common page parts.",
+            "tasks": [
+              "Add box-sizing: border-box to every element",
+              "Build a navigation bar with Flexbox: logo on the left, links on the right",
+              "Build a row of three service cards with Flexbox",
+              "Make the cards wrap onto a new line when there is not enough room"
+            ]
+          }
+        },
+        {
+          "id": "c10",
+          "title": "Positioning, Effects and Transitions",
+          "section": "Week 5 · Layout and positioning",
+          "duration": "2 hrs",
+          "objectives": [
+            "Place elements with position",
+            "Add shadows, rounded corners and overflow control",
+            "Create smooth hover effects"
+          ],
+          "notes": "## Positioning\n```css\n.card { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }\nheader { position: sticky; top: 0; }\n```\n- `static` is the default.\n- `relative` moves an element from its normal spot and becomes the anchor for absolute children.\n- `absolute` is placed relative to the nearest positioned parent.\n- `fixed` stays in place when you scroll.\n- `sticky` scrolls normally, then sticks at an edge.\n\n## Overflow, shadows and rounded corners\n```css\n.box {\n  overflow: hidden;\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\n  border-radius: 12px;\n}\n```\n\n## Hover effects and transitions\n```css\n.card { transition: transform 0.2s ease; }\n.card:hover { transform: translateY(-4px); }\n```\n`:hover` applies while the mouse is over an element, and `transition` makes the change smooth.",
+          "watch": [
+            {
+              "label": "CSS positioning tutorial",
+              "query": "CSS positioning tutorial"
+            },
+            {
+              "label": "CSS transitions and hover effects",
+              "query": "CSS transitions and hover effects tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Landing page",
+            "instructions": "Build a landing page that feels polished.",
+            "tasks": [
+              "Build a landing page with a sticky navigation bar and a hero section",
+              "Add product cards with shadows, rounded corners and a hover effect",
+              "Add a services section",
+              "Use a transition to make the hover effects smooth"
+            ]
+          }
+        },
+        {
+          "id": "c11",
+          "title": "Responsive Design: Media Queries, Flexbox and Grid",
+          "section": "Week 6 · Responsive web design",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain responsive and mobile-first design",
+            "Write media queries",
+            "Build flexible layouts with CSS Grid"
+          ],
+          "notes": "## What is responsive design?\nA responsive website adjusts its layout to phones, tablets, laptops and desktops. Always include this tag in your head:\n```html\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n```\n\n## Mobile-first\nWrite the phone layout first, then add styles for larger screens with **media queries**.\n```css\n.cards { display: grid; gap: 16px; }\n\n@media (min-width: 768px) {\n  .cards { grid-template-columns: repeat(2, 1fr); }\n}\n@media (min-width: 1024px) {\n  .cards { grid-template-columns: repeat(3, 1fr); }\n}\n```\n\n## Responsive images\n```css\nimg { max-width: 100%; height: auto; }\n```\n\n## CSS Grid\nGrid places items in rows and columns. This pattern fits as many columns as there is room for:\n```css\n.cards {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n}\n```\nUse Flexbox for one-direction layouts (a nav bar) and Grid for two-direction layouts (a card gallery).\n\n## Common mistakes\n- Forgetting the viewport tag\n- Fixed pixel widths that cause sideways scrolling\n- Tiny buttons and links on phones\n- Testing only on your laptop",
+          "watch": [
+            {
+              "label": "CSS Grid Tutorial",
+              "query": "CSS Grid tutorial"
+            },
+            {
+              "label": "Responsive web design and media queries",
+              "query": "responsive web design media queries tutorial"
+            },
+            {
+              "label": "CSS Flexbox Tutorial",
+              "query": "CSS Flexbox tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Make it responsive",
+            "instructions": "Take your landing page and make it work on every screen size.",
+            "tasks": [
+              "Add the viewport meta tag",
+              "Turn your card section into a CSS Grid",
+              "Use media queries to change the number of columns at 768px and 1024px",
+              "Test at 360px, 768px and 1280px using Chrome DevTools",
+              "Fix any sideways scrolling"
+            ]
+          }
+        },
+        {
+          "id": "c12",
+          "title": "Project 2: Responsive Business Website",
+          "section": "Week 6 · Responsive web design",
+          "duration": "3 hrs",
+          "objectives": [
+            "Plan a website before writing code",
+            "Build a complete responsive website",
+            "Test it on several screen sizes"
+          ],
+          "notes": "## The brief\nBuild a responsive website for a real or imaginary business, such as a salon, a restaurant, a school or a tech shop. It must work on phones, tablets, laptops and desktop screens.\n\n## Plan before you code\n1. Choose the business and write its name, a one-line promise and three services.\n2. Sketch the sections on paper: header with navigation, hero, services, about, contact, footer.\n3. Pick two colours and one font.\n4. Build the phone layout first, then widen the screen.\n\n## Test as you go\nIn Chrome, press F12 and click the device icon to test phone, tablet and desktop widths. Check there is no sideways scrolling at any width.\n\n## Review checklist\nDoes every link work? Are images sized properly? Is the text easy to read on a phone? Can you tap every button?",
+          "watch": [
+            {
+              "label": "Responsive website project for beginners",
+              "query": "responsive website project for beginners HTML CSS"
+            },
+            {
+              "label": "Chrome DevTools device mode",
+              "query": "Chrome DevTools device mode tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Project 2: responsive business website",
+            "instructions": "Build and test the website. Share a link or a short note about it for your instructor.",
+            "tasks": [
+              "Header with navigation that works on phones",
+              "Hero, services, about, contact and footer sections",
+              "Works on phone, tablet, laptop and desktop",
+              "Consistent colours and one font",
+              "No sideways scrolling at any screen width"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "title": "Level 2 · Frontend Development",
+      "lessons": [
+        {
+          "id": "c13",
+          "title": "JavaScript Basics: Variables, Data Types and Operators",
+          "section": "Week 7 · JavaScript fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Add a JavaScript file to a page",
+            "Store values in variables",
+            "Use data types and operators"
+          ],
+          "notes": "## What JavaScript does\nHTML builds the structure, CSS styles it, and JavaScript makes it do things: react to clicks, calculate and update the page. Link your script at the bottom of the head with `defer`:\n```html\n<script src=\"script.js\" defer></script>\n```\n\n## Variables\n```js\nconst name = \"Ada\";   // cannot be reassigned\nlet age = 24;         // can change\nage = 25;\n```\nUse `const` by default and `let` when the value must change. Avoid `var`.\n\n## Data types\n`string` (\"hello\"), `number` (42, 3.14), `boolean` (true or false), `undefined` and `null`.\n```js\nconst message = `Hello, ${name}. You are ${age}.`; // template string\n```\n\n## Operators\n- Arithmetic: `+ - * / %`\n- Comparison: `===` (equal value and type), `!==`, `>`, `<`\n- Logical: `&&` (and), `||` (or), `!` (not)\n\n> Tip: Always use `===` instead of `==`. It avoids surprising results.",
+          "watch": [
+            {
+              "label": "freeCodeCamp: JavaScript Full Course",
+              "query": "freeCodeCamp JavaScript full course"
+            },
+            {
+              "label": "JavaScript Tutorial for Beginners",
+              "query": "JavaScript tutorial for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Variables and operators",
+            "instructions": "Practise with the browser console (press F12).",
+            "tasks": [
+              "Create index.html and script.js, and link the script with defer",
+              "Store your name, age and favourite number in variables",
+              "Log a sentence about yourself using a template string",
+              "Calculate and log your age in months",
+              "Compare 5 with \"5\" using == and ===, and write down what you learned"
+            ]
+          }
+        },
+        {
+          "id": "c14",
+          "title": "Input, Output and Type Conversion",
+          "section": "Week 7 · JavaScript fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Show output with console.log and alert",
+            "Read input with prompt",
+            "Convert between text and numbers"
+          ],
+          "notes": "## Output\n```js\nconsole.log(\"Hello\");   // shows in the browser console (F12)\nalert(\"Welcome!\");      // pop-up message\n```\n\n## User input\n```js\nconst answer = prompt(\"What is your name?\");\n```\n`prompt` always returns text, even when the user types a number.\n\n## Type conversion\n```js\n\"5\" + 3            // \"53\" (text joined together)\nNumber(\"5\") + 3    // 8\nparseInt(\"42px\")   // 42\nString(100)        // \"100\"\n```\nConvert text to numbers before doing maths. Check a value's type with `typeof value`.\n\n## Practical programs\nCombine prompts, variables and operators to build a greeting app, an age calculator and a simple calculator.",
+          "watch": [
+            {
+              "label": "JavaScript prompt and type conversion",
+              "query": "JavaScript prompt and type conversion tutorial"
+            },
+            {
+              "label": "JavaScript Tutorial for Beginners",
+              "query": "JavaScript tutorial for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Three small programs",
+            "instructions": "Build three small programs using prompts.",
+            "tasks": [
+              "Greeting app: ask for a name with prompt and greet the user",
+              "Age calculator: ask for the birth year and show the age",
+              "Calculator: ask for two numbers and an operator, then show the result",
+              "Convert the prompt values to numbers before doing any maths"
+            ]
+          }
+        },
+        {
+          "id": "c15",
+          "title": "Conditions and Functions",
+          "section": "Week 8 · Logic and programming",
+          "duration": "2 hrs",
+          "objectives": [
+            "Make decisions with if, else and switch",
+            "Write and call functions",
+            "Use parameters and return values"
+          ],
+          "notes": "## Conditions\n```js\nif (score >= 70) {\n  console.log(\"Distinction\");\n} else if (score >= 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Try again\");\n}\n```\n`switch` is useful when comparing one value against many options:\n```js\nswitch (day) {\n  case \"Sat\":\n  case \"Sun\":\n    console.log(\"Weekend\");\n    break;\n  default:\n    console.log(\"Weekday\");\n}\n```\n\n## Functions\nA function is a reusable block of code.\n```js\nfunction getGrade(score) {\n  if (score >= 70) return \"A\";\n  if (score >= 60) return \"B\";\n  return \"C\";\n}\n\nconst double = (n) => n * 2;   // arrow function\nconsole.log(getGrade(75));      // \"A\"\n```\n- **Parameters** go in the brackets, and **return** sends a result back.\n- A function with no `return` gives back `undefined`.",
+          "watch": [
+            {
+              "label": "JavaScript functions tutorial",
+              "query": "JavaScript functions tutorial for beginners"
+            },
+            {
+              "label": "JavaScript if else and switch",
+              "query": "JavaScript if else and switch tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Student grade calculator",
+            "instructions": "Turn marks into grades using functions.",
+            "tasks": [
+              "Write a function that takes a score and returns a grade",
+              "Use if, else if and else for the grade boundaries",
+              "Write a second function that uses switch to return whether a day is a weekday or weekend",
+              "Test each function with at least five different values"
+            ]
+          }
+        },
+        {
+          "id": "c16",
+          "title": "Arrays, Objects, Loops and Scope",
+          "section": "Week 8 · Logic and programming",
+          "duration": "2 hrs",
+          "objectives": [
+            "Store lists and records with arrays and objects",
+            "Repeat work with loops",
+            "Understand scope and break problems into steps"
+          ],
+          "notes": "## Arrays\n```js\nconst fruits = [\"mango\", \"orange\"];\nfruits.push(\"banana\");        // add to the end\nconsole.log(fruits[0]);       // \"mango\"\nconsole.log(fruits.length);   // 3\n```\n\n## Objects\n```js\nconst student = { name: \"Ada\", age: 24, scores: [80, 65] };\nconsole.log(student.name);\nstudent.age = 25;\n```\n\n## Loops\n```js\nfor (let i = 0; i < fruits.length; i++) {\n  console.log(fruits[i]);\n}\n\nfor (const fruit of fruits) {\n  console.log(fruit);\n}\n```\n\n## Scope\nVariables made with `let` and `const` only exist inside the `{ }` block where you create them. A variable made outside every block is global. Keep variables as local as you can.\n\n## Solving problems\n1. Write what the program must do in plain English.\n2. Break it into small steps.\n3. Code one step at a time and test each one with `console.log`.",
+          "watch": [
+            {
+              "label": "JavaScript arrays and objects",
+              "query": "JavaScript arrays and objects tutorial"
+            },
+            {
+              "label": "JavaScript loops tutorial",
+              "query": "JavaScript loops tutorial for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Inventory and quiz",
+            "instructions": "Use arrays, objects and loops to build two small programs.",
+            "tasks": [
+              "Inventory: make an array of objects with name, price and quantity",
+              "Loop through the inventory and log each item and the total stock value",
+              "Quiz: make an array of questions and answers and ask each one with prompt",
+              "Show the final score at the end"
+            ]
+          }
+        },
+        {
+          "id": "c17",
+          "title": "The DOM: Selecting and Changing Elements",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain what the DOM is",
+            "Select elements from the page",
+            "Change text, styles and classes with JavaScript"
+          ],
+          "notes": "## What is the DOM?\nThe DOM (Document Object Model) is the browser's live copy of your page, stored as a tree of objects that JavaScript can read and change.\n\n## Selecting elements\n```js\nconst title = document.querySelector(\"h1\");         // first match\nconst cards = document.querySelectorAll(\".card\");   // all matches\n```\n\n## Changing content and styles\n```js\ntitle.textContent = \"Welcome back!\";\ntitle.style.color = \"#f97316\";\ntitle.classList.add(\"highlight\");\ntitle.classList.toggle(\"hidden\");\n```\nPrefer adding and removing CSS classes over writing styles in JavaScript. Use `textContent` instead of `innerHTML` when you show text a visitor typed, to avoid security problems.",
+          "watch": [
+            {
+              "label": "JavaScript DOM tutorial for beginners",
+              "query": "JavaScript DOM tutorial for beginners"
+            },
+            {
+              "label": "freeCodeCamp: JavaScript Full Course",
+              "query": "freeCodeCamp JavaScript full course"
+            }
+          ],
+          "exercise": {
+            "title": "Change the page with JavaScript",
+            "instructions": "Practise selecting and changing elements.",
+            "tasks": [
+              "Select a heading and change its text",
+              "Select all .card elements and add a class to each one",
+              "Toggle a class on a paragraph to show and hide it",
+              "Use classList instead of writing styles directly"
+            ]
+          }
+        },
+        {
+          "id": "c18",
+          "title": "Events, Forms and Local Storage",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "2 hrs",
+          "objectives": [
+            "React to clicks and form submissions",
+            "Validate form input",
+            "Save data in the browser with localStorage"
+          ],
+          "notes": "## Events\n```js\nconst button = document.querySelector(\"#theme-btn\");\nbutton.addEventListener(\"click\", () => {\n  document.body.classList.toggle(\"dark\");\n});\n```\nCommon events: `click`, `input`, `submit`, `keydown`, `mouseover`.\n\n## Forms and validation\n```js\nconst form = document.querySelector(\"form\");\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault(); // stop the page from reloading\n  const email = form.elements.email.value.trim();\n  if (!email.includes(\"@\")) {\n    alert(\"Enter a valid email\");\n    return;\n  }\n  console.log(\"Sending\", email);\n});\n```\n\n## Local storage\nLocal storage keeps small pieces of text in the browser, even after a refresh.\n```js\nlocalStorage.setItem(\"theme\", \"dark\");\nconst theme = localStorage.getItem(\"theme\");\n\nconst todos = [\"Buy bread\"];\nlocalStorage.setItem(\"todos\", JSON.stringify(todos));\nconst saved = JSON.parse(localStorage.getItem(\"todos\") || \"[]\");\n```\nValues are stored as text, so use `JSON.stringify` and `JSON.parse` for arrays and objects.",
+          "watch": [
+            {
+              "label": "JavaScript events and forms",
+              "query": "JavaScript events and form validation tutorial"
+            },
+            {
+              "label": "JavaScript localStorage tutorial",
+              "query": "JavaScript localStorage tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Dark mode and form validation",
+            "instructions": "Add two features that every real website has.",
+            "tasks": [
+              "Add a button that toggles dark mode",
+              "Save the choice in localStorage and apply it when the page loads",
+              "Validate a form: the name is required and the email must contain @, with messages shown on the page",
+              "Stop the form from submitting while it is invalid"
+            ]
+          }
+        },
+        {
+          "id": "c19",
+          "title": "Project 3: Interactive Website",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "3 hrs",
+          "objectives": [
+            "Combine HTML, CSS and JavaScript in one project",
+            "Add features one at a time and test each",
+            "Debug problems calmly"
+          ],
+          "notes": "## The brief\nTurn one of your Level 1 websites into an interactive website.\n\n## It must include\n- A navigation menu that opens and closes on phones\n- Dark and light mode that remembers the choice\n- A form with validation and helpful messages\n- Interactive buttons\n- A working calculator or to-do list\n\n## How to work\n1. Add one feature at a time and test it before moving on.\n2. When something breaks, read the error in the console (F12) and fix one thing at a time.\n3. Break it on purpose: change a line and predict what will happen. This is how you learn to debug.",
+          "watch": [
+            {
+              "label": "JavaScript to-do list project",
+              "query": "JavaScript to-do list project for beginners"
+            },
+            {
+              "label": "Dark mode toggle in JavaScript",
+              "query": "JavaScript dark mode toggle tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Project 3: interactive website",
+            "instructions": "Build and test the project. Share a link or a short note about it for your instructor.",
+            "tasks": [
+              "Responsive navigation menu with a phone toggle",
+              "Dark and light mode that remembers the choice",
+              "Form with validation messages",
+              "Interactive buttons",
+              "A working calculator or to-do list that saves to localStorage"
+            ]
+          }
+        },
+        {
+          "id": "c20",
+          "title": "Git and GitHub for Beginners",
+          "section": "Week 10 · Git and GitHub",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain version control, Git and GitHub",
+            "Save and track changes with commits",
+            "Push a project to GitHub"
+          ],
+          "notes": "## What are Git and GitHub?\n- **Git** is a tool on your computer that records the history of your project (version control).\n- **GitHub** is a website that stores Git projects online, so you can back them up, share them and show them to employers.\n\n## The everyday workflow\n```bash\ngit init                           # start tracking a folder\ngit status                         # see what changed\ngit add .                          # choose all changes\ngit commit -m \"Add contact form\"   # save a snapshot\n```\n\n## Branches\n```bash\ngit branch               # list branches\ngit checkout -b navbar   # create and switch to a new branch\n```\nUse a branch to try something without touching your working version.\n\n## Pushing to GitHub\n1. Create a new repository on GitHub.\n2. Connect it and push:\n```bash\ngit remote add origin https://github.com/your-username/my-website.git\ngit branch -M main\ngit push -u origin main\n```\n3. For later changes: `git add .`, `git commit -m \"...\"`, then `git push`. Use `git pull` to download changes.\n\n## README files\nA `README.md` explains your project: what it is, how it looks and how to run it. Write one for every repository.\n\n> Tip: Commit small and often, with clear messages like \"Fix mobile menu\".",
+          "watch": [
+            {
+              "label": "Git and GitHub Beginner Tutorial",
+              "query": "Git and GitHub beginner tutorial"
+            },
+            {
+              "label": "How to push a project to GitHub",
+              "query": "how to push a project to GitHub for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Publish your code",
+            "instructions": "Put your work on GitHub. Paste the link to your repository below.",
+            "tasks": [
+              "Create a GitHub account",
+              "Initialise Git in one of your projects and make your first commit",
+              "Create a repository on GitHub and push the project",
+              "Change something, commit and push again",
+              "Create a portfolio repository with a README"
+            ]
+          }
+        },
+        {
+          "id": "c21",
+          "title": "Deploying Your Website",
+          "section": "Week 11 · Deployment",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain localhost, deployment and DNS",
+            "Choose a hosting platform",
+            "Publish a site and update it"
+          ],
+          "notes": "## Localhost vs live\nYour site on Live Server only exists on your computer (localhost). **Deployment** publishes it to a server so anyone can open it with a link.\n\n## Domains and DNS\nA free address from the platform (like `your-site.netlify.app`) works to begin with. Later you can buy a domain and point it to your site through DNS settings.\n\n## Hosting platforms\n- **GitHub Pages**: free hosting for static sites straight from a repository.\n- **Netlify**: connect your GitHub repository, or drag and drop your project folder.\n- **Vercel**: connect your repository and it deploys automatically.\n\n## Deployment workflow\n1. Push your project to GitHub.\n2. Create a new site on the platform and choose your repository.\n3. For a plain HTML project, no build command is needed. The folder with `index.html` is your site.\n4. Open the live link and test it on your phone.\n\n## Updating a live site\nChange your code, then run `git add .`, `git commit` and `git push`. The platform updates the live site for you.\n\n> Tip: If the page shows 404, check that your main file is named `index.html` and sits at the top of the project.",
+          "watch": [
+            {
+              "label": "Deploy a website to Netlify",
+              "query": "deploy a website to Netlify tutorial"
+            },
+            {
+              "label": "GitHub Pages tutorial",
+              "query": "GitHub Pages tutorial for beginners"
+            },
+            {
+              "label": "Deploy to Vercel",
+              "query": "deploy a website to Vercel tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Put it live",
+            "instructions": "Publish a project and paste the live link below.",
+            "tasks": [
+              "Deploy one HTML, CSS and JavaScript project to GitHub Pages, Netlify or Vercel",
+              "Open the live link on your phone",
+              "Make a change, push it and confirm the live site updates",
+              "Share the link with a friend and ask for feedback"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "title": "Level 3 · Modern Web Development",
+      "lessons": [
+        {
+          "id": "c22",
+          "title": "React Introduction: Vite, Components, JSX and Props",
+          "section": "Week 12 · React introduction",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain what React is and why developers use it",
+            "Create a React project with Vite",
+            "Build components with JSX and props"
+          ],
+          "notes": "## What is React and why use it?\nReact is a JavaScript library for building user interfaces from small reusable pieces called **components**. Developers use it because large interfaces become easier to organise, reuse and update.\n\n## Setting up with Vite\nYou need Node.js installed. Then:\n```bash\nnpm create vite@latest my-app -- --template react\ncd my-app\nnpm install\nnpm run dev\n```\nOpen the address shown in the terminal. Edit `src/App.jsx` and watch the page update.\n\n## Folder structure\n- `index.html` is the single page that loads your app\n- `src/main.jsx` starts React\n- `src/App.jsx` is your main component\n- `src/components/` is where you put your own components (you create this folder)\n\n## Components and JSX\nA component is a function that returns JSX, which looks like HTML but lives inside JavaScript.\n```jsx\nfunction Greeting({ name }) {\n  return <h2 className=\"title\">Hello, {name}!</h2>;\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Greeting name=\"Ada\" />\n      <Greeting name=\"Tunde\" />\n    </main>\n  );\n}\n```\n- Return **one** parent element.\n- Use `className` instead of `class`.\n- Put JavaScript inside `{ }`.\n- **Props** (like `name`) pass data into a component.",
+          "watch": [
+            {
+              "label": "React documentation: Learn React",
+              "url": "https://react.dev/learn"
+            },
+            {
+              "label": "React Course for Beginners",
+              "query": "React course for beginners"
+            },
+            {
+              "label": "Vite React setup",
+              "query": "Vite React setup tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Your first React app",
+            "instructions": "Create and run your first React project.",
+            "tasks": [
+              "Create a Vite React project and run it in the browser",
+              "Delete the starter content in App.jsx",
+              "Create a Greeting component that takes a name prop",
+              "Show three Greeting components with different names"
+            ]
+          }
+        },
+        {
+          "id": "c23",
+          "title": "React Fundamentals: State, Events and Lists",
+          "section": "Week 13 · React fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Store changing data with useState",
+            "Show different content with conditional rendering",
+            "Render lists and reuse components"
+          ],
+          "notes": "## State with useState\nState is data that changes over time. When it changes, React updates the screen.\n```jsx\nimport { useState } from \"react\";\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Clicked {count} times\n    </button>\n  );\n}\n```\n\n## Conditional rendering\n```jsx\n{loggedIn ? <p>Welcome back</p> : <p>Please log in</p>}\n{items.length === 0 && <p>No items yet</p>}\n```\n\n## Lists with map\n```jsx\nconst products = [{ id: 1, name: \"Shoes\" }, { id: 2, name: \"Bag\" }];\n\n<ul>\n  {products.map((p) => (\n    <li key={p.id}>{p.name}</li>\n  ))}\n</ul>\n```\nEvery item in a list needs a unique `key` so React can keep track of it.\n\n## Reusing components\nBuild a `ProductCard` component once and use it for every product by passing different props. Small, reusable components are easier to test and change.\n\n## Hooks\nHooks are functions that start with `use`. `useState` stores data. `useEffect` runs code after the component appears, which you will use for fetching data.",
+          "watch": [
+            {
+              "label": "React useState tutorial",
+              "query": "React useState tutorial for beginners"
+            },
+            {
+              "label": "React Course for Beginners",
+              "query": "React course for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Interactive React components",
+            "instructions": "Practise state, events and lists.",
+            "tasks": [
+              "Build a counter with increase, decrease and reset buttons",
+              "Build a ProductCard component and render a list of products with map",
+              "Show a message when the list is empty",
+              "Give every list item a unique key"
+            ]
+          }
+        },
+        {
+          "id": "c24",
+          "title": "React Router and Building Applications",
+          "section": "Week 14 · Building applications",
+          "duration": "2 hrs",
+          "objectives": [
+            "Create multiple pages with React Router",
+            "Organise pages and reusable components",
+            "Share a navbar and footer across pages"
+          ],
+          "notes": "## React Router\nReact Router lets one React app show different pages without reloading.\n```bash\nnpm install react-router-dom\n```\n```jsx\nimport { BrowserRouter, Routes, Route, Link } from \"react-router-dom\";\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <nav>\n        <Link to=\"/\">Home</Link>\n        <Link to=\"/products\">Products</Link>\n      </nav>\n      <Routes>\n        <Route path=\"/\" element={<Home />} />\n        <Route path=\"/products\" element={<Products />} />\n      </Routes>\n    </BrowserRouter>\n  );\n}\n```\nUse `<Link>` instead of `<a>` so the page does not reload.\n\n## Organising an application\n- `src/pages/` holds one component per page (Home, About, Products)\n- `src/components/` holds reusable pieces (Navbar, Footer, ProductCard)\n\nKeep the navbar and footer outside `<Routes>` so they appear on every page.",
+          "watch": [
+            {
+              "label": "React Router tutorial for beginners",
+              "query": "React Router tutorial for beginners"
+            },
+            {
+              "label": "React Course for Beginners",
+              "query": "React course for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Multi-page React app",
+            "instructions": "Turn your React app into a small multi-page website.",
+            "tasks": [
+              "Install React Router",
+              "Create Home, About and Products pages",
+              "Add a Navbar with Link components that shows on every page",
+              "Add a Footer component"
+            ]
+          }
+        },
+        {
+          "id": "c25",
+          "title": "Fetching Data and Project 4: React Application",
+          "section": "Week 14 · Building applications",
+          "duration": "3 hrs",
+          "objectives": [
+            "Explain what an API and JSON are",
+            "Fetch data in React with useEffect",
+            "Show loading and error states"
+          ],
+          "notes": "## What is an API?\nAn API is a way for your app to ask another system for data. Most web APIs send data as **JSON**, which looks like JavaScript objects.\n\n## Fetching data in React\n```jsx\nimport { useEffect, useState } from \"react\";\n\nfunction Products() {\n  const [products, setProducts] = useState([]);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState(\"\");\n\n  useEffect(() => {\n    fetch(\"/products.json\")\n      .then((res) => {\n        if (!res.ok) throw new Error(\"Could not load products\");\n        return res.json();\n      })\n      .then(setProducts)\n      .catch((err) => setError(err.message))\n      .finally(() => setLoading(false));\n  }, []);\n\n  if (loading) return <p>Loading…</p>;\n  if (error) return <p>{error}</p>;\n  return <ul>{products.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n}\n```\nAlways handle three states: **loading**, **error** and **success**. The empty `[]` makes the effect run once.\n\n## Project 4\nBuild a React business website, dashboard or product catalogue with at least three pages, reusable components and data loaded from a JSON file (put it in the `public` folder) or a public API.",
+          "watch": [
+            {
+              "label": "React fetch API and useEffect",
+              "query": "React fetch API useEffect tutorial"
+            },
+            {
+              "label": "React Course for Beginners",
+              "query": "React course for beginners"
+            }
+          ],
+          "exercise": {
+            "title": "Project 4: React application",
+            "instructions": "Build and test the project. Share a link to your GitHub repository.",
+            "tasks": [
+              "Build a React business website, dashboard or product catalogue",
+              "At least three pages using React Router",
+              "Reusable components",
+              "Load data from a JSON file or a public API",
+              "Show loading and error states"
+            ]
+          }
+        },
+        {
+          "id": "c26",
+          "title": "Final Project: Choose and Plan",
+          "section": "Final project",
+          "duration": "2 hrs",
+          "objectives": [
+            "Choose a final project",
+            "Write a clear plan with pages and sections",
+            "Set up your repository and folders"
+          ],
+          "notes": "## Choose your project\nPick one: business website, school website, portfolio, e-commerce UI, restaurant website, blog website or real estate website.\n\n## Requirements\nEvery project must have a homepage, responsive navigation, a hero section, at least four sections, a footer, responsive design, working buttons and links, clean design, a proper folder structure, a GitHub repository and a live deployment.\n\n## Plan it\n1. Write the purpose of the site and who it is for.\n2. List the pages and sections.\n3. Sketch each page in Figma, Canva or on paper.\n4. Pick colours and fonts.\n5. Create the GitHub repository and folder structure on day one.\n\n```\nmy-final-project/\n  index.html\n  css/style.css\n  js/script.js\n  images/\n  README.md\n```",
+          "watch": [
+            {
+              "label": "How to plan a website project",
+              "query": "how to plan a website project for beginners"
+            },
+            {
+              "label": "Figma for beginners",
+              "query": "Figma for beginners tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Plan your final project",
+            "instructions": "Get a clear plan and a repository ready before you build.",
+            "tasks": [
+              "Choose your project type",
+              "Write a one-page plan: purpose, audience, pages and sections",
+              "Sketch every page",
+              "Create a GitHub repository with your folder structure"
+            ]
+          }
+        },
+        {
+          "id": "c27",
+          "title": "Final Project: Build, Deploy and Present",
+          "section": "Final project",
+          "duration": "4 hrs",
+          "objectives": [
+            "Build a complete website from start to finish",
+            "Deploy it and share the live link",
+            "Explain what you built and what you learned"
+          ],
+          "notes": "## Build in small steps\n1. Structure the HTML for every section.\n2. Style the phone layout, then widen the screen.\n3. Add interactivity (menu, forms, filters).\n4. Commit after every working step.\n5. Deploy early, then keep improving the live site.\n\n## Learn, watch, practise, build, break, debug, rebuild\nReal developers break things and fix them. When a bug appears, read the error, change one thing, test, and repeat. Ask for help after you have tried.\n\n## Before you submit\n- Test on a phone and a laptop.\n- Click every link and button.\n- Remove leftover test text and broken images.\n- Write a README with a screenshot and the live link.\n\n## Present your work\nBe ready to show your live site and explain the hardest problem you solved.",
+          "watch": [
+            {
+              "label": "How to debug JavaScript for beginners",
+              "query": "how to debug JavaScript for beginners"
+            },
+            {
+              "label": "Deploy a website to Netlify",
+              "query": "deploy a website to Netlify tutorial"
+            }
+          ],
+          "exercise": {
+            "title": "Final project: build, deploy and submit",
+            "instructions": "Finish your website. Paste your live link below, and put the GitHub link in your README.",
+            "tasks": [
+              "Homepage, responsive navigation, hero section and at least four sections",
+              "Footer, working buttons and working links",
+              "Responsive design that works on phones and desktops",
+              "Clean design and a proper folder structure",
+              "GitHub repository with a README and a live deployment"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

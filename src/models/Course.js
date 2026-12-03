@@ -1,7 +1,18 @@
 import mongoose from 'mongoose';
 
+const watchSchema = new mongoose.Schema({ label: String, query: String, url: String }, { _id: false }); // recommended videos (a YouTube search or a direct link)
+const exerciseSchema = new mongoose.Schema({ title: String, instructions: String, tasks: [String] }, { _id: false });
+
 const lessonSchema = new mongoose.Schema(
-  { id: { type: String, required: true }, title: { type: String, required: true }, duration: { type: String, default: '' }, videoUrl: String, free: { type: Boolean, default: false } },
+  {
+    id: { type: String, required: true }, title: { type: String, required: true }, duration: { type: String, default: '' },
+    videoUrl: String, free: { type: Boolean, default: false },
+    section: String,         // e.g. "Week 2 · HTML basics"
+    objectives: [String],
+    notes: String,           // class notes (simple markdown)
+    watch: { type: [watchSchema], default: undefined },
+    exercise: { type: exerciseSchema, default: undefined },
+  },
   { _id: false },
 );
 const moduleSchema = new mongoose.Schema(

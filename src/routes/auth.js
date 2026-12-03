@@ -36,9 +36,14 @@ router.post('/register', asyncHandler(async (req, res) => {
   if (data.email === config.adminEmail || (await User.exists({ email: data.email }))) {
     throw new HttpError(409, 'An account with this email already exists.');
   }
-  const user = await User.create({ name: data.name, email: data.email, password: await bcrypt.hash(data.password, 12) });
-  // Sent in the background; the student can request another link from the portal if this one fails.
-  sendVerification(user).catch((err) => console.error('Verification email failed:', err.message));
+  const user = await User.create({
+    name: data.name, email: data.email, password: await bcrypt.hash(data.password, 12),
+    approvalStatus: config.requireApproval ? 'pending' : 'approved', // pending students wait for the admin to confirm their payment
+  });
+  if (config.requireEmailVerification) {
+    // Sent in the background; the student can request another link from the portal if this one fails.
+    sendVerification(user).catch((err) => console.error('Verification email failed:', err.message));
+  }
   res.status(201).json({ token: signToken(user), user: user.toPublic() });
 }));
 
@@ -64,7 +69,7 @@ router.post('/verify-email', asyncHandler(async (req, res) => {
 }));
 
 router.post('/resend-verification', emailLimiter(), requireAuth, asyncHandler(async (req, res) => {
-  if (req.user.emailVerified) return res.json({ message: 'Your email is already confirmed.' });
+  if (!config.requireEmailVerification || req.user.emailVerified) return res.json({ message: 'Your email does not need to be confirmed.' });
   if (await recentlyIssued(req.user.id, 'verify', MINUTE)) {
     throw new HttpError(429, 'A link was just sent. Please wait a minute before asking for another.');
   }

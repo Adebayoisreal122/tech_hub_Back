@@ -26,6 +26,10 @@ app.post('/api/payments/webhook', express.raw({ type: '*/*', limit: '100kb' }), 
 
 app.use(express.json({ limit: '100kb' }));
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+// Tells the frontend which sign-up steps are switched on.
+app.get('/api/config', (req, res) => res.json({
+  approvalRequired: config.requireApproval, emailVerificationRequired: config.requireEmailVerification, emailEnabled: !!config.smtp.host,
+}));
 
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { message: 'Too many attempts. Try again in a few minutes.' } }), authRoutes);
 app.use('/api/courses', courseRoutes);

@@ -1,161 +1,352 @@
 [
   {
-    "moduleId": "m1",
-    "title": "Foundations quiz",
+    "moduleId": "level-1",
+    "title": "Level 1 Test: Web Development Foundation",
     "passMark": 70,
     "questions": [
       {
-        "text": "What does a browser send to a web server to ask for a page?",
+        "text": "Which part of a website is the \"frontend\"?",
         "options": [
-          "A DNS record",
-          "An HTTP request",
-          "A cookie only",
-          "A CSS file"
+          "The database on the server",
+          "What visitors see and use in the browser",
+          "The server hard drive",
+          "The domain registrar"
         ],
         "correctIndex": 1,
-        "explanation": "Browsers ask for pages with HTTP requests, and the server answers with a response."
+        "explanation": "The frontend is everything a visitor sees and interacts with. The backend handles data and logic on the server."
       },
       {
-        "text": "Which HTML tag marks the main heading of a page?",
+        "text": "What does DNS do?",
+        "options": [
+          "Turns a domain name into the address of a server",
+          "Stores a website's images",
+          "Writes HTML for you",
+          "Makes pages load faster"
+        ],
+        "correctIndex": 0,
+        "explanation": "DNS works like a phone book: it tells the browser which server a domain name points to."
+      },
+      {
+        "text": "Which tag holds the page title shown in the browser tab?",
         "options": [
           "<h1>",
-          "<head>",
-          "<title>",
-          "<header>"
-        ],
-        "correctIndex": 0,
-        "explanation": "<h1> is the main visible heading. <head> and <title> hold page information, and <header> is a layout section."
-      },
-      {
-        "text": "Which CSS declaration turns an element into a flex container?",
-        "options": [
-          "position: flex",
-          "flex-direction: row",
-          "align-items: center",
-          "display: flex"
+          "<header>",
+          "<body>",
+          "<title>"
         ],
         "correctIndex": 3,
-        "explanation": "display: flex switches flexbox on. The other properties only work once it is applied."
-      }
-    ]
-  },
-  {
-    "moduleId": "m2",
-    "title": "JavaScript and TypeScript quiz",
-    "passMark": 70,
-    "questions": [
+        "explanation": "<title> goes inside <head> and sets the text on the browser tab. <h1> is a visible heading."
+      },
       {
-        "text": "Which keyword declares a variable that cannot be reassigned?",
+        "text": "Which attribute gives an image a text description?",
         "options": [
-          "var",
-          "let",
-          "const",
-          "static"
+          "src",
+          "href",
+          "alt",
+          "name"
         ],
         "correctIndex": 2,
-        "explanation": "const prevents reassignment of the variable, while var and let both allow it."
+        "explanation": "alt text helps screen-reader users and shows if the image cannot load."
       },
       {
-        "text": "What does await do inside an async function?",
+        "text": "Which element should be connected to a form field with the for attribute?",
         "options": [
-          "Stops the whole program",
-          "Pauses that function until a promise settles",
-          "Turns the function into a loop",
-          "Makes the code run faster"
+          "<legend>",
+          "<label>",
+          "<span>",
+          "<option>"
         ],
         "correctIndex": 1,
-        "explanation": "await waits for a promise inside that function only, while the rest of the program keeps running."
+        "explanation": "A label's for value matches the input's id, so clicking the label focuses the field."
       },
       {
-        "text": "What is TypeScript's main benefit over plain JavaScript?",
+        "text": "Which of these is a semantic HTML element?",
         "options": [
-          "It catches type mistakes before the code runs",
-          "It runs faster in the browser",
-          "It removes the need for testing",
-          "It replaces HTML"
+          "<nav>",
+          "<div>",
+          "<span>",
+          "<b>"
         ],
         "correctIndex": 0,
-        "explanation": "Type checking finds many mistakes while you write code, instead of when users hit them."
+        "explanation": "<nav> describes its purpose (navigation links). <div> and <span> have no meaning of their own."
+      },
+      {
+        "text": "Which CSS selector targets elements with class=\"card\"?",
+        "options": [
+          "#card",
+          "card",
+          "*card",
+          ".card"
+        ],
+        "correctIndex": 3,
+        "explanation": "A dot selects a class, and a hash selects an id."
+      },
+      {
+        "text": "Which CSS property adds space inside an element, between the content and the border?",
+        "options": [
+          "margin",
+          "outline",
+          "padding",
+          "display"
+        ],
+        "correctIndex": 2,
+        "explanation": "Padding is inside the border. Margin is the space outside it."
+      },
+      {
+        "text": "Which declaration makes an element a flex container?",
+        "options": [
+          "display: block",
+          "display: flex",
+          "position: flex",
+          "float: row"
+        ],
+        "correctIndex": 1,
+        "explanation": "display: flex turns on Flexbox for the children of that element."
+      },
+      {
+        "text": "In mobile-first CSS, how are styles for larger screens usually added?",
+        "options": [
+          "With min-width media queries",
+          "With max-width media queries only",
+          "With inline styles",
+          "With the title tag"
+        ],
+        "correctIndex": 0,
+        "explanation": "You write the phone layout first, then use min-width queries to add changes as the screen gets wider."
       }
     ]
   },
   {
-    "moduleId": "m3",
-    "title": "React and Next.js quiz",
+    "moduleId": "level-2",
+    "title": "Level 2 Test: Frontend Development",
     "passMark": 70,
     "questions": [
       {
-        "text": "Which React hook stores a value that changes over time?",
+        "text": "Which keyword should you use for a value that will never be reassigned?",
         "options": [
-          "useStyle",
-          "useRender",
-          "useLoop",
+          "let",
+          "var",
+          "static",
+          "const"
+        ],
+        "correctIndex": 3,
+        "explanation": "const prevents reassignment. Use let only when the value must change."
+      },
+      {
+        "text": "What does \"5\" + 3 give in JavaScript?",
+        "options": [
+          "8",
+          "An error",
+          "\"53\"",
+          "\"8\""
+        ],
+        "correctIndex": 2,
+        "explanation": "When one side is text, + joins them together instead of adding. Use Number(\"5\") first to add."
+      },
+      {
+        "text": "Which operator checks both value and type?",
+        "options": [
+          "==",
+          "===",
+          "=",
+          "!="
+        ],
+        "correctIndex": 1,
+        "explanation": "=== compares value and type. A single = assigns a value."
+      },
+      {
+        "text": "Which method adds an item to the end of an array?",
+        "options": [
+          "push()",
+          "pop()",
+          "unshift()",
+          "slice()"
+        ],
+        "correctIndex": 0,
+        "explanation": "push() adds to the end. pop() removes the last item and unshift() adds to the start."
+      },
+      {
+        "text": "Which method selects the first element that matches a CSS selector?",
+        "options": [
+          "document.write()",
+          "document.getElementsByClassName()",
+          "window.select()",
+          "document.querySelector()"
+        ],
+        "correctIndex": 3,
+        "explanation": "querySelector takes any CSS selector and returns the first match."
+      },
+      {
+        "text": "What does event.preventDefault() do in a form submit handler?",
+        "options": [
+          "Deletes the form",
+          "Submits the form twice",
+          "Stops the browser from submitting and reloading the page",
+          "Clears all the inputs"
+        ],
+        "correctIndex": 2,
+        "explanation": "It cancels the browser's default action so your JavaScript can validate and handle the form."
+      },
+      {
+        "text": "What can store data in the browser so it survives a page refresh?",
+        "options": [
+          "A variable",
+          "localStorage",
+          "console.log",
+          "A function parameter"
+        ],
+        "correctIndex": 1,
+        "explanation": "Variables disappear when the page reloads. localStorage keeps text until it is removed."
+      },
+      {
+        "text": "Which Git command saves a snapshot of your staged changes?",
+        "options": [
+          "git commit",
+          "git push",
+          "git clone",
+          "git init"
+        ],
+        "correctIndex": 0,
+        "explanation": "git commit records a snapshot. git push then uploads commits to GitHub."
+      },
+      {
+        "text": "What does git push do?",
+        "options": [
+          "Downloads changes from GitHub",
+          "Creates a new branch",
+          "Deletes your local files",
+          "Uploads your commits to the remote repository on GitHub"
+        ],
+        "correctIndex": 3,
+        "explanation": "git push sends your local commits to GitHub. git pull brings changes down."
+      },
+      {
+        "text": "A site is connected to a GitHub repository on Netlify or Vercel. How do you update the live site?",
+        "options": [
+          "Buy a new domain",
+          "Delete the site and start again",
+          "Commit and push your changes to the repository",
+          "Email the platform your files"
+        ],
+        "correctIndex": 2,
+        "explanation": "These platforms redeploy automatically when you push new commits."
+      }
+    ]
+  },
+  {
+    "moduleId": "level-3",
+    "title": "Level 3 Test: Modern Web Development",
+    "passMark": 70,
+    "questions": [
+      {
+        "text": "What does JSX let you do?",
+        "options": [
+          "Style pages without CSS",
+          "Write HTML-like markup inside JavaScript",
+          "Run code only on the server",
+          "Replace npm"
+        ],
+        "correctIndex": 1,
+        "explanation": "JSX looks like HTML but lives in your JavaScript, and React turns it into page elements."
+      },
+      {
+        "text": "How do you pass data from a parent component to a child component?",
+        "options": [
+          "With props",
+          "With the child's state",
+          "With localStorage only",
+          "With CSS variables"
+        ],
+        "correctIndex": 0,
+        "explanation": "Props are the inputs to a component, written like attributes in JSX."
+      },
+      {
+        "text": "Which hook stores a value and re-renders the component when it changes?",
+        "options": [
+          "useRef",
+          "useMemo",
+          "useId",
           "useState"
         ],
         "correctIndex": 3,
-        "explanation": "useState keeps a value in a component and re-renders it when the value changes."
+        "explanation": "useState returns the value and a function to change it. Changing it makes React update the screen."
       },
       {
-        "text": "In the Next.js App Router, which file defines the UI for a route?",
+        "text": "Why does each item rendered with map() need a key prop?",
         "options": [
-          "index.html",
-          "route.css",
-          "page.tsx",
-          "main.tsx"
+          "It styles the item",
+          "It sorts the list",
+          "It helps React keep track of items between renders",
+          "HTML requires it"
         ],
         "correctIndex": 2,
-        "explanation": "A page.tsx file inside a folder makes that folder a route."
+        "explanation": "Unique keys let React update only the items that changed."
       },
       {
-        "text": "What does the Tailwind class p-4 do?",
+        "text": "Which JSX attribute sets a CSS class?",
         "options": [
-          "Sets a pixel width",
-          "Adds padding",
-          "Makes text bold",
-          "Hides the element"
+          "class",
+          "className",
+          "classList",
+          "cssClass"
         ],
         "correctIndex": 1,
-        "explanation": "p-4 applies padding on all sides, using Tailwind spacing scale."
-      }
-    ]
-  },
-  {
-    "moduleId": "m4",
-    "title": "Backend and deployment quiz",
-    "passMark": 70,
-    "questions": [
+        "explanation": "JSX uses className because class is a reserved word in JavaScript."
+      },
       {
-        "text": "Which HTTP method is normally used to create a new resource?",
+        "text": "Which React Router element navigates to another page without reloading?",
         "options": [
-          "POST",
-          "GET",
-          "DELETE",
-          "HEAD"
+          "<Link>",
+          "The plain <a> tag",
+          "<Route>",
+          "<Routes>"
         ],
         "correctIndex": 0,
-        "explanation": "POST sends data to create something new. GET only reads data."
+        "explanation": "<Link> changes the route inside the app. A normal <a> reloads the whole page."
       },
       {
-        "text": "Why hash passwords before saving them?",
+        "text": "Which hook is normally used to fetch data after a component appears?",
         "options": [
-          "So they take less space",
-          "So users can read them later",
-          "So logging in is faster",
-          "So a database leak does not reveal real passwords"
+          "useState",
+          "useMemo",
+          "useRef",
+          "useEffect"
         ],
         "correctIndex": 3,
-        "explanation": "A hash cannot be reversed easily, so stolen data does not expose the actual passwords."
+        "explanation": "useEffect runs after render, which is the right place for fetching data."
       },
       {
-        "text": "Where should a payment secret key live?",
+        "text": "When fetching data, what should your component handle?",
         "options": [
-          "In the React frontend code",
-          "In a public GitHub repository",
-          "In environment variables on the server",
-          "In the page HTML"
+          "Only the success state",
+          "Nothing, fetch never fails",
+          "Loading, error and success states",
+          "Only the loading state"
         ],
         "correctIndex": 2,
-        "explanation": "Anything in frontend code or a public repo can be read by anyone. Keep secrets on the server."
+        "explanation": "Requests can be slow or fail, so show a loading message and a clear error."
+      },
+      {
+        "text": "What is Vite used for in this course?",
+        "options": [
+          "Styling pages",
+          "Creating and running React projects quickly",
+          "Storing a database",
+          "Buying a domain"
+        ],
+        "correctIndex": 1,
+        "explanation": "Vite is a fast build tool that sets up and serves a React project for development."
+      },
+      {
+        "text": "Which of these is NOT a requirement of the final project?",
+        "options": [
+          "A database and login system",
+          "Responsive navigation",
+          "A GitHub repository",
+          "A live deployment"
+        ],
+        "correctIndex": 0,
+        "explanation": "The final project is a frontend website. It must be responsive, on GitHub and deployed, but needs no backend."
       }
     ]
   }

@@ -18,7 +18,7 @@ export async function hasAccess(userId, course) {
     : mine.some((c) => c.id === course.id);
 }
 
-/** Same shape as the frontend's Course type. Paid content (videoUrl, bonusUrl) is only included when allowed. */
+/** Same shape as the frontend's Course type. Paid content (videos, notes, exercises, bonusUrl) is only included when allowed. */
 export function toClient(course, { access = false } = {}) {
   const c = course.toObject();
   return {
@@ -29,10 +29,16 @@ export function toClient(course, { access = false } = {}) {
     bonusUrl: access ? c.bonusUrl : undefined,
     modules: c.modules.map((m) => ({
       id: m.id, title: m.title,
-      lessons: m.lessons.map((l) => ({
-        id: l.id, title: l.title, duration: l.duration, free: !!l.free,
-        videoUrl: access || l.free ? l.videoUrl : undefined,
-      })),
+      lessons: m.lessons.map((l) => {
+        const open = access || l.free; // class content is only sent to enrolled students (and free preview classes)
+        return {
+          id: l.id, title: l.title, duration: l.duration, free: !!l.free, section: l.section, objectives: l.objectives,
+          videoUrl: open ? l.videoUrl : undefined,
+          notes: open ? l.notes : undefined,
+          watch: open ? l.watch : undefined,
+          exercise: open ? l.exercise : undefined,
+        };
+      }),
     })),
   };
 }

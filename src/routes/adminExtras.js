@@ -1,13 +1,18 @@
+import crypto from 'crypto';
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import Coupon from '../models/Coupon.js';
+import ExerciseWork from '../models/ExerciseWork.js';
 import Course from '../models/Course.js';
 import Quiz from '../models/Quiz.js';
 import QuizAttempt from '../models/QuizAttempt.js';
+import Payment from '../models/Payment.js';
 import Review from '../models/Review.js';
+import User from '../models/User.js';
 import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import { findCourse } from '../services/courseView.js';
+import { fulfillPayment } from '../services/enrollment.js';
 import { refreshCourseRating } from '../services/reviews.js';
 import { asyncHandler, HttpError } from '../utils.js';
 
@@ -20,6 +25,51 @@ const byId = async (Model, id, label) => {
   if (!doc) throw new HttpError(404, `${label} not found.`);
   return doc;
 };
+
+// --- Approvals: confirm a student's payment, then let them in ---------------------------------
+
+const mainCourse = () => Course.findOne({ type: 'main', published: true }).sort('createdAt');
+
+// GET /admin/approvals?status=pending|rejected. Students who say they have paid are listed first.
+router.get('/approvals', asyncHandler(async (req, res) => {
+  const status = req.query.status === 'rejected' ? 'rejected' : 'pending';
+  const [users, course] = await Promise.all([User.find({ role: 'student', approvalStatus: status }).sort('-createdAt').limit(200), mainCourse()]);
+  const rows = users.map((u) => ({
+    id: u.id, name: u.name, email: u.email, joined: u.createdAt.toISOString().slice(0, 10), status: u.approvalStatus,
+    reason: u.rejectionReason ?? null,
+    claim: u.paymentClaim?.note ? { note: u.paymentClaim.note, date: u.paymentClaim.claimedAt } : null,
+    suggestedAmount: course?.price ?? 0, courseTitle: course?.title,
+  }));
+  rows.sort((a, b) => Number(!!b.claim) - Number(!!a.claim));
+  res.json(rows);
+}));
+
+// Records the payment you confirmed, enrols the student in the main course and opens their portal.
+router.post('/approvals/:id/approve', asyncHandler(async (req, res) => {
+  const data = z.object({ amount: z.number().min(0).optional(), note: z.string().trim().max(300).optional() }).parse(req.body);
+  const user = await byId(User, req.params.id, 'Student');
+  if (user.role !== 'student') throw new HttpError(400, 'Only student accounts need approval.');
+  if (user.approvalStatus === 'approved') throw new HttpError(409, 'This student is already approved.');
+  const course = await mainCourse();
+  if (!course) throw new HttpError(404, 'There is no published main course to enrol the student in.');
+
+  const amount = data.amount ?? course.price; // use a lower amount for a discount, or 0 for a free place
+  const payment = await Payment.create({
+    user: user._id, course: course._id, reference: `MAN-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+    amount, originalAmount: course.price, discount: Math.max(0, course.price - amount), confirmedBy: req.user._id, note: data.note,
+  });
+  await fulfillPayment(payment, { channel: 'manual' }); // enrols the student and sets their account to approved
+  res.json({ id: user.id, status: 'approved', reference: payment.reference });
+}));
+
+router.post('/approvals/:id/reject', asyncHandler(async (req, res) => {
+  const { reason } = z.object({ reason: z.string().trim().min(2, 'Give a short reason.').max(300) }).parse(req.body);
+  const user = await byId(User, req.params.id, 'Student');
+  if (user.role !== 'student') throw new HttpError(400, 'Only student accounts can be declined.');
+  if (user.approvalStatus === 'approved') throw new HttpError(409, 'This student is already approved.');
+  await User.updateOne({ _id: user._id }, { approvalStatus: 'rejected', rejectionReason: reason });
+  res.json({ id: user.id, status: 'rejected' });
+}));
 
 // --- Quizzes ----------------------------------------------------------------------------
 
@@ -132,6 +182,18 @@ router.put('/coupons/:id', asyncHandler(async (req, res) => {
 router.delete('/coupons/:id', asyncHandler(async (req, res) => {
   await (await byId(Coupon, req.params.id, 'Coupon')).deleteOne(); // past payments keep the code they used
   res.sendStatus(204);
+}));
+
+// --- Exercise submissions (what students handed in) -----------------------------------------
+
+router.get('/submissions', asyncHandler(async (req, res) => {
+  const work = await ExerciseWork.find({ submission: { $ne: '' } }).populate('user', 'name email').sort('-updatedAt').limit(200);
+  const courses = await Course.find({ 'modules.lessons.id': { $in: work.map((w) => w.lessonId) } }, 'modules');
+  const titles = new Map(courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => [l.id, l.title]))));
+  res.json(work.map((w) => ({
+    id: w.id, student: w.user?.name ?? 'Deleted user', email: w.user?.email, lessonId: w.lessonId, lesson: titles.get(w.lessonId) ?? w.lessonId,
+    tasksDone: w.checked.length, submission: w.submission, date: w.updatedAt.toISOString().slice(0, 10),
+  })));
 }));
 
 // --- Reviews (moderation and replies) -----------------------------------------------------

@@ -15,12 +15,29 @@ In the frontend `.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:5000/api` an
 ## Admin account
 `/auth/register` refuses `ADMIN_EMAIL`, so nobody can claim the admin account by signing up first. Create it with `npm run create-admin`, then log in on the normal `/login` page. The frontend sends admins to `/admin`.
 
+## Student approval and manual payments
+New students do not need to confirm an email. Instead:
+1. They register and log in. Until approved they only see a "waiting for approval" screen with your bank details, the amount, and an "I have paid" form (or a link to pay by card with Paystack).
+2. You check that the money arrived, open **Admin > Approvals**, and click **Approve and enrol**. This records the payment (with the amount you received), enrols the student in the main course, and opens their portal. You can **Decline** with a reason instead.
+3. A successful Paystack payment approves the student automatically, because Paystack has already confirmed the money.
+
+Settings in `.env`: `REQUIRE_APPROVAL` (default `true`; set `false` to let everyone straight in), `BANK_NAME`, `BANK_ACCOUNT_NAME`, `BANK_ACCOUNT_NUMBER` and `PAYMENT_NOTE` (shown to students). Manual payments appear in payment history and revenue with the method `manual`. Refunding one marks it refunded and removes the enrolment, but you must return the money yourself because Paystack is not involved. Existing accounts are treated as approved, so nobody already registered is locked out.
+
 ## Email verification and password reset
-- New accounts get a confirmation email. Unverified students can log in and browse, but cannot enrol until they confirm (`POST /payments/initialize` returns 403). The frontend shows a "Resend link" notice in the portal and on the enrol card.
+- **Email confirmation is off by default** (`REQUIRE_EMAIL_VERIFICATION=false`), so new students are not sent anything. Set it to `true` (and configure SMTP) to bring it back: students can then browse but cannot pay until they confirm. See the next section for how new students get in without email.
 - Reset links are single use and expire in 1 hour. A successful reset signs out every existing session and also confirms the email address.
+- **Password reset still needs email.** Without SMTP the forgot-password page tells students to contact you. An admin-side password reset is not built yet.
 - Tokens are stored as SHA-256 hashes and expire automatically (MongoDB TTL index).
 - **Sending:** set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `EMAIL_FROM` in `.env` (any SMTP provider works, for example Brevo). With `SMTP_HOST` empty in development, the email is printed in the terminal so you can copy the link. In production the server refuses to start without SMTP settings. Use a sender address on a domain you have verified with your provider, or the mail may land in spam.
 - **Existing accounts:** if you already have student accounts from before this update, mark them verified once: `db.users.updateMany({ emailVerified: { $exists: false } }, { $set: { emailVerified: true } })`.
+
+## Course content
+The web development course is defined in `src/seed-data/curriculum.json`: 3 levels (modules), 27 classes (lessons) and a test after each level (`quizzes.json`). Each class has `section` (the week), `objectives`, `notes` (simple markdown), `watch` (recommended videos), an `exercise` with a task checklist, and an optional `videoUrl` for your own recording.
+- **Updating an existing database:** run `npm run seed -- --reset`. This overwrites the starter course and tests, and removes tests for old modules so they cannot block certificates. Students' old lesson progress is ignored because the class ids changed.
+- **The slug stays `full-stack-web-development`** even though the course is now titled "Web Development: Beginner to Professional", so existing links, enrolments and payments keep working.
+- **Editing content:** change `curriculum.json` and re-seed, or `PUT /api/admin/courses/:id` with a `modules` array. There is no in-app notes editor yet.
+- **Access:** `GET /courses/:slug` only returns notes, exercises and videos to enrolled students (and for classes marked `free`). Everyone else gets titles, weeks and objectives.
+- **Exercises:** students tick tasks and can submit a link or note. You can see submissions under `GET /admin/submissions`.
 
 ## Quizzes, coupons and reviews
 - **Quizzes:** one per course module, with a pass mark (default 70%). Grading happens on the server. The answer key is only revealed after a student passes, so a failed attempt cannot be used to read the answers. Students can retake quizzes as often as they like. `/me/records` returns which quizzes are required and passed, and the frontend only unlocks the certificate when every lesson is done and every quiz is passed.
@@ -42,6 +59,12 @@ In the frontend `.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:5000/api` an
 | POST | `/auth/resend-verification` | student | New link; one per minute |
 | POST | `/auth/forgot-password` | - | `{ email }`. Always answers the same way, so it does not reveal which emails have accounts |
 | POST | `/auth/reset-password` | - | `{ token, password }` (link valid 1 hour, single use) |
+| GET | `/config` | - | Which sign-up steps are on: `{ approvalRequired, emailVerificationRequired, emailEnabled }` |
+| GET | `/me/payment-info` | student | Bank details, the course price, and whether the student already said they paid |
+| POST | `/me/payment-claim` | pending student | `{ note }` "I have paid" message for the admin |
+| GET | `/admin/approvals?status=pending\|rejected` | admin | Students waiting for approval (those who said they paid come first) |
+| POST | `/admin/approvals/:id/approve` | admin | `{ amount?, note? }` records the payment, enrols the student, opens their portal |
+| POST | `/admin/approvals/:id/reject` | admin | `{ reason }` shown to the student |
 | GET | `/courses`, `/courses/:slug` | optional | Paid content (`videoUrl`, `bonusUrl`) is only returned to enrolled students; free preview lessons always show their video |
 | GET | `/me/records` | student | `{ enrolled, completed, payments }` |
 | POST | `/progress` | student | `{ lessonId }` toggles completion (enrolled students only) |
@@ -51,6 +74,8 @@ In the frontend `.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:5000/api` an
 | GET | `/admin/stats`, `/admin/students`, `/admin/payments` | admin | Same fields as the frontend sample data |
 | POST | `/admin/payments/:id/refund` | admin | Refunds via Paystack and removes the enrolment |
 | GET/POST | `/admin/courses` | admin | List / create |
+| PUT | `/progress/exercise` | student | `{ lessonId, checked: [taskIndex], submission? }` saves exercise ticks and the link or note handed in |
+| GET | `/admin/submissions` | admin | What students submitted with their exercises |
 | GET | `/quizzes?course=slug` | student | Module quizzes with the student's best score (enrolled students only) |
 | GET | `/quizzes/:id` | student | Questions without answers |
 | POST | `/quizzes/:id/attempts` | student | `{ answers: [optionIndex, ...] }`, graded on the server |

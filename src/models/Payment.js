@@ -11,7 +11,9 @@ const paymentSchema = new mongoose.Schema(
     coupon: String,
     currency: { type: String, default: 'NGN' },
     status: { type: String, enum: ['pending', 'success', 'failed', 'refunded'], default: 'pending' },
-    channel: String,
+    channel: String,        // card, bank_transfer... from Paystack, or 'manual' (confirmed by an admin) or 'coupon'
+    confirmedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }, // the admin, for manual payments
+    note: String,
     paidAt: Date,
     refundedAt: Date,
   },

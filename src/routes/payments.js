@@ -15,7 +15,8 @@ const router = Router();
 
 // POST /payments/initialize  { courseId, couponCode? } -> { authorization_url, reference }
 router.post('/initialize', requireAuth, asyncHandler(async (req, res) => {
-  if (!req.user.emailVerified) throw new HttpError(403, 'Please confirm your email address before enrolling.');
+  if (config.requireEmailVerification && !req.user.emailVerified) throw new HttpError(403, 'Please confirm your email address before enrolling.');
+  if (req.user.approvalStatus === 'rejected') throw new HttpError(403, 'Your account was declined. Please contact us.');
   const { courseId, couponCode } = z.object({ courseId: z.string().min(1, 'courseId is required.'), couponCode: z.string().optional() }).parse(req.body);
   const course = await findCourse(courseId);
   if (!course || !course.published) throw new HttpError(404, 'Course not found.');

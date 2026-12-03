@@ -1,6 +1,7 @@
 import Coupon from '../models/Coupon.js';
 import Enrollment from '../models/Enrollment.js';
 import Payment from '../models/Payment.js';
+import User from '../models/User.js';
 
 // Paystack amounts are in kobo; we store naira.
 export const paymentMatches = (payment, data) =>
@@ -22,6 +23,8 @@ export async function fulfillPayment(payment, data) {
       { $setOnInsert: { payment: payment._id } },
       { upsert: true },
     );
+    // A confirmed payment (Paystack or confirmed by an admin) also approves the student's account.
+    await User.updateOne({ _id: payment.user }, { approvalStatus: 'approved', $unset: { rejectionReason: 1, paymentClaim: 1 } });
     // Counted here (not at checkout) so abandoned payments never use up a coupon.
     if (paid.coupon) await Coupon.updateOne({ code: paid.coupon }, { $inc: { usedCount: 1 } });
   }

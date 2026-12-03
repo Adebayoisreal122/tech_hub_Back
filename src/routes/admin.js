@@ -14,9 +14,13 @@ const router = Router();
 router.use(requireAuth, requireAdmin);
 
 const url = z.string().url().or(z.literal(''));
+const watchZ = z.object({ label: z.string().min(1), query: z.string().optional(), url: z.string().url().optional() });
+const exerciseZ = z.object({ title: z.string().min(1), instructions: z.string().default(''), tasks: z.array(z.string().min(1)).max(20) });
 const lessonZ = z.object({
   id: z.string().min(1), title: z.string().min(1), duration: z.string().default(''),
   videoUrl: url.optional(), free: z.boolean().optional(),
+  section: z.string().optional(), objectives: z.array(z.string()).optional(), notes: z.string().max(30000).optional(),
+  watch: z.array(watchZ).optional(), exercise: exerciseZ.optional(),
 });
 const moduleZ = z.object({ id: z.string().min(1), title: z.string().min(1), lessons: z.array(lessonZ) });
 const courseZ = z.object({
@@ -81,7 +85,7 @@ router.get('/payments', asyncHandler(async (req, res) => {
     .populate('user', 'name email').populate('course', 'title').sort('-createdAt').limit(100);
   res.json(payments.map((p) => ({
     id: p.id, student: p.user?.name ?? 'Deleted user', email: p.user?.email, course: p.course?.title,
-    amount: p.amount, date: p.createdAt.toISOString().slice(0, 10), status: p.status, reference: p.reference,
+    amount: p.amount, date: p.createdAt.toISOString().slice(0, 10), status: p.status, reference: p.reference, method: p.channel,
   })));
 }));
 
@@ -89,7 +93,8 @@ router.post('/payments/:id/refund', asyncHandler(async (req, res) => {
   const payment = await Payment.findById(req.params.id);
   if (!payment) throw new HttpError(404, 'Payment not found.');
   if (payment.status !== 'success') throw new HttpError(400, 'Only successful payments can be refunded.');
-  await refundTransaction(payment.reference); // Paystack processes the refund to the customer asynchronously
+  // Paystack refunds only apply to Paystack payments. Manual (bank transfer) and coupon enrolments are refunded outside the app.
+  if (!['manual', 'coupon'].includes(payment.channel)) await refundTransaction(payment.reference); // Paystack processes it asynchronously
   payment.status = 'refunded';
   payment.refundedAt = new Date();
   await payment.save();
